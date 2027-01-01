@@ -1,0 +1,11 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+
+# Local tooling and planning documents
+.claude/
+AGENTS.md
+single_company_counter_management_daybook_blueprint.md

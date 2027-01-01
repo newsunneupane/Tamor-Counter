@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+/* Printing a receipt: hide the app and print only the slip, sized for 80mm paper */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  /* One slip, not extra blank pages for the screen underneath */
+  html:has(.receipt) body {
+    height: 0;
+    overflow: hidden;
+  }
+  dialog {
+    margin: 0;
+    position: absolute;
+    inset: 0;
+    max-height: none;
+    overflow: visible;
+    box-shadow: none;
+  }
+  .receipt,
+  .receipt * {
+    visibility: visible;
+  }
+  .receipt {
+    width: 72mm;
+    padding: 0;
+  }
+}
